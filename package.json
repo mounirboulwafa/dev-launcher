@@ -24,7 +24,7 @@
     "build:cli": "esbuild src/cli/dl.ts --bundle --platform=node --target=node20 --format=cjs --outfile=out/cli/dl.js && chmod +x out/cli/dl.js",
     "build:supervisor": "esbuild src/supervisor/index.ts --bundle --platform=node --target=node20 --format=cjs --define:__DL_VERSION__='\"'$npm_package_version'\"' --outfile=out/supervisor/index.js",
     "icons": "electron scripts/render-icons.cjs",
-    "dist": "npm run icons && npm run build && electron-builder --mac --arm64 --publish never",
+    "dist": "npm run build && electron-builder --mac --arm64 --publish never",
     "dist:dir": "npm run build && electron-builder --mac --arm64 --dir --publish never"
   },
   "devDependencies": {
@@ -45,5 +45,11 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mounirboulwafa/dev-launcher.git"
+  },
+  "homepage": "https://github.com/mounirboulwafa/dev-launcher",
+  "bugs": "https://github.com/mounirboulwafa/dev-launcher/issues"
 }

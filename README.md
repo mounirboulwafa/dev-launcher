@@ -1,180 +1,194 @@
 <p align="center">
-  <img src="resources/icon.png" width="128" alt="Dev Launcher icon">
+  <img src="docs/icon-256.png" width="128" height="128" alt="Dev Launcher icon">
 </p>
 
 <h1 align="center">Dev Launcher</h1>
 
 <p align="center">
-  A macOS menu-bar control center for your local dev servers and MCP servers.<br>
-  Start, stop and watch every project from one place: stable <code>.localhost</code> URLs, logs, secrets in the Keychain,
-  start-on-first-visit, and a CLI.
+  <b>One menu-bar app for all your local dev servers and MCP servers.</b><br>
+  Start, stop and watch every project, get stable <code>.localhost</code> URLs, keep secrets in the Keychain,<br>
+  and let apps start themselves the moment you open them.
+</p>
+
+<p align="center">
+  <a href="https://github.com/mounirboulwafa/dev-launcher/releases/latest"><img alt="Download for macOS" src="https://img.shields.io/badge/Download-macOS%20(Apple%20Silicon)-2F5BF0?style=for-the-badge&logo=apple&logoColor=white"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/mounirboulwafa/dev-launcher/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/mounirboulwafa/dev-launcher?label=release&color=2F5BF0"></a>
+  <img alt="macOS 13+" src="https://img.shields.io/badge/macOS-13%2B-black?logo=apple">
+  <a href="https://github.com/mounirboulwafa/dev-launcher/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/mounirboulwafa/dev-launcher/actions/workflows/ci.yml/badge.svg"></a>
+  <img alt="Local only" src="https://img.shields.io/badge/network-127.0.0.1%20only-30D158">
+</p>
+
+<p align="center">
+  <img src="docs/screenshot.png" width="860" alt="Dev Launcher showing four local apps, three running, with live logs for the API server">
 </p>
 
 ---
 
 ## Why
 
-If you work on several local projects, you end up with a terminal tab per server, ports you don't remember, a
-`EADDRINUSE` every other day, API keys copied into `.env` files, and MCP configs for Claude that slowly stop matching
-where things really are. Dev Launcher keeps all of that in one menu-bar app, and it only ever listens on
-`127.0.0.1`.
+Working on several local projects usually means a terminal tab per server, ports you can't remember,
+`EADDRINUSE` every other day, API keys pasted into `.env` files, and Claude MCP configs that quietly drift
+away from where your servers really are.
+
+Dev Launcher puts all of it in one place, in your menu bar. It never touches your projects' code, it never
+listens on anything but `127.0.0.1`, and there's no account and no telemetry.
 
 ## Features
 
-- **Menu bar first.** Each app with a status light, CPU/memory, start/stop/restart, open, copy URL. A global shortcut
-  (default ⌃⌥Space) opens the menu from anywhere.
-- **Add a project by dropping its folder.** Detects the package manager, framework, port flag, icon, `.env` keys and
-  MCP server, and shows you what it found before saving.
-- **Ports that don't fight.** Fixed port with automatic fallback, "Find free", and a clear view of who is holding a
-  port (with a confirmation before anything is killed). Processes you started in a terminal can be *adopted*, never
-  taken over silently.
-- **Stable URLs.** `http://myapp.localhost:7777` always points at the app, whatever port it got. Optional port 80 so
-  it's just `http://myapp.localhost`.
-- **Start on first visit.** Open an app's `.localhost` URL and it starts; optional idle shutdown after N minutes.
-- **Logs.** Live, searchable, ANSI colours, errors-only filter, clickable links, saved to disk with rotation, with
-  secrets redacted.
-- **Secrets in the Keychain.** Injected as environment variables at start, never written to config, never shown.
-- **MCP aware.** Test an app's MCP server with the official SDK, copy configs for Claude Desktop / Claude Code, and
-  detect when those configs drift. Fixes show a diff, back up the file, and only write after you confirm.
-- **Groups.** Start a set of apps in order, each waiting for the previous one to be healthy.
-- **Background supervisor (optional).** A per-user LaunchAgent keeps your apps running when the app is closed and
-  starts them at login.
-- **CLI and URL scheme.** `dl start myapp`, `dl logs myapp -f`, `devlauncher://start/myapp` for Shortcuts and Raycast.
+|  |  |
+|---|---|
+| **Menu bar first** | Every app with a status light, CPU and memory. Start, stop, restart, open or copy its URL without opening a window. ⌃⌥Space opens the menu from anywhere. |
+| **Drop a folder to add an app** | Detects the package manager, framework, start command, port flag, icon, `.env` keys and MCP server, and shows you what it found before saving. Works with anything you can start from a terminal. |
+| **Ports that don't fight** | Preferred port with automatic fallback, "Find free", and a clear view of what's holding a port. Nothing is ever killed without your confirmation. Servers you started in a terminal can be adopted. |
+| **Stable URLs** | `http://myapp.localhost:7777` always reaches the app, whatever port it ended up on. Optional port 80 for plain `http://myapp.localhost`. |
+| **Start on first visit** | Open an app's `.localhost` URL and it starts; a "Starting…" page waits for it. Optionally stop it again after N idle minutes. |
+| **Logs** | Live and searchable, with ANSI colours, an errors-only filter and clickable links. Saved to disk with rotation, secrets redacted. |
+| **Secrets in the Keychain** | API keys are injected as environment variables at start, never written to a config file, never shown on screen. |
+| **MCP aware** | Test an app's MCP server, see its tools, copy ready-made configs for Claude Desktop and Claude Code, and get told when those configs drift. Fixes show a diff and back up the file first. |
+| **Groups** | Start a set of apps in order, each waiting until the previous one is healthy. |
+| **Background supervisor** | Optional. A per-user LaunchAgent keeps your apps running when Dev Launcher is closed and brings them back at login. |
+| **CLI and links** | `dl start api`, `dl logs api -f`, and `devlauncher://start/api` for Shortcuts, Raycast or scripts. |
 
 ## Install
 
-Requirements: macOS 13 or later on Apple Silicon. Your projects' own tools (Node, npm/pnpm/yarn/bun, …) as you use
-them in your terminal; Dev Launcher runs commands through your login shell.
+**Requirements:** an Apple Silicon Mac with macOS 13 or later. Your projects' own tools (Node, npm, pnpm, bun,
+Python…) installed the way you use them in Terminal; Dev Launcher runs commands through your login shell.
 
-1. Download `Dev-Launcher-<version>-arm64.dmg` from the Releases page and drag **Dev Launcher** into Applications.
-2. **First launch:** the app is not signed with an Apple Developer ID yet, so macOS blocks it the first time.
-   Open it once, then go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
-   (On macOS 14 and earlier, right-click the app → **Open** also works.)
-   Prefer the terminal? `xattr -dr com.apple.quarantine "/Applications/Dev Launcher.app"`
-3. Drop a project folder on the window. That's it.
+1. Download the latest **`Dev-Launcher-…-arm64.dmg`** from
+   [Releases](https://github.com/mounirboulwafa/dev-launcher/releases/latest), open it and drag
+   **Dev Launcher** to Applications.
+2. **First launch.** The app isn't notarized by Apple yet, so macOS blocks it the first time. Open it once,
+   then go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+   <br>Or from Terminal: `xattr -dr com.apple.quarantine "/Applications/Dev Launcher.app"`
+3. Drop a project folder onto the window. That's it.
 
-## Using it
+## Quick start
 
-### Adding an app
-
-Drag a project folder onto the window (or ⌘N / **Add App…**). Review the detected command, port and health URL,
-then save. Everything is editable later with the pencil button on the card. Every field is documented in
-[`apps.example.json`](apps.example.json).
-
-### How apps are run
-
-- Commands run as `zsh -lc "<command>"` in the project folder, in their own process group, so your login-shell PATH
-  works and **Stop** ends the whole process tree (SIGTERM, then SIGKILL after 5 s).
-- The port is passed as `PORT` and substituted for `{port}` in the command. An app is "running" once its health URL
-  answers.
-- Dev Launcher only stops processes it started or that you adopted. Anything else on a port needs your confirmation.
-- Closing the window keeps the menu-bar app. Quitting stops the apps it started (toggle in the menu), unless the
-  background supervisor is installed.
-
-### Stable URLs (hostname proxy)
-
-With the proxy on (default) every app is at `http://<id>.localhost:7777`; `http://localhost:7777` lists them all.
-**Settings → Also answer on port 80** removes the `:7777` with a macOS packet-filter redirect (asks for your admin
-password, resets on reboot). Remove it by hand with `sudo pfctl -a com.apple/dev-launcher -F all`.
-
-### Start on first visit
-
-Edit an app → **Start on first visit**. Opening its `.localhost` URL starts it and shows a "Starting…" page until it's
-ready. Optionally **Stop after N minutes without requests** (only traffic through the proxy counts).
-
-### Secrets
-
-Stored in the macOS Keychain (service `dev-launcher.<appId>`), injected as environment variables at start, redacted
-from logs, never displayed. **Import** copies a value from the project's `.env`; the file itself is left unchanged.
-
-### MCP servers
-
-Apps with an MCP server get an MCP row on their card. The panel tests the connection, lists tools, copies ready-made
-configs for Claude Desktop and Claude Code, and compares them with what's in your Claude config files.
-
-### CLI
-
-**Settings → Command line → Install dl** links `~/.local/bin/dl`. It needs `node` on your PATH.
-
-```sh
-dl list                    dl status myapp --json
-dl start myapp             dl start work          # a group
-dl stop all                dl restart myapp
-dl logs myapp -f           dl port myapp 3005
-dl open myapp              dl supervisor
+```text
+1. Drop ~/code/my-api onto the window      → review the detected command and port, Save
+2. Click Start                             → the light turns green once the health check passes
+3. Open http://my-api.localhost:7777       → always the right port, even after a fallback
+4. Settings → Command line → Install dl    → dl status, dl logs my-api -f
 ```
 
-It talks to the app over a Unix socket (`~/Library/Application Support/Dev Launcher/dl.sock`, mode 0600; no TCP).
-`--launch` starts the app first if needed, `--json` is for scripts.
+## How it works
 
-### URL scheme
+- **Running apps.** Commands run as `zsh -lc "<command>"` in the project folder, in their own process group,
+  so your login-shell PATH works, and **Stop** ends the whole process tree (SIGTERM, then SIGKILL after
+  5 s). The port is passed as `PORT` and substituted for `{port}` in the command. An app counts as running
+  once its health URL answers.
+- **Ownership.** Dev Launcher only stops processes it started or that you explicitly adopted. Anything else
+  holding a port is shown to you, and needs a confirmation before it's touched.
+- **Stable URLs.** A small proxy on `127.0.0.1:7777` routes `<app>.localhost` to the app's current port and
+  rewrites `Host`/`Origin` so dev servers with host checks still work. It rejects any non-localhost `Host`
+  (DNS-rebinding guard). WebSockets and hot reload pass through.
+  <br>**Settings → Also answer on port 80** adds a macOS packet-filter redirect (asks for your admin
+  password, resets on reboot). Remove it by hand with `sudo pfctl -a com.apple/dev-launcher -F all`.
+- **Secrets.** Stored in the macOS Keychain under `dev-launcher.<app>`, passed to `security` over stdin
+  (never as arguments), injected only into the app's process, and redacted from every log.
+- **MCP.** Connection tests use the official MCP SDK. Claude config files are only read, unless you click
+  Fix/Add, review the diff and confirm; a backup is written first.
+- **Background supervisor.** **Settings → Background → Install…** moves the app manager into a per-user
+  LaunchAgent that runs Dev Launcher's own binary. No admin rights. **Uninstall…** moves everything back.
+- **Control socket.** The CLI and the supervisor talk over a Unix socket only your user can open; there is
+  no TCP control port.
 
-`devlauncher://start/<app-or-group>`, also `stop`, `restart`, `toggle`, `open` and `show[/<app>]`.
+Every field an app can have is documented in [`apps.example.json`](apps.example.json).
 
-### Background supervisor
+## CLI
 
-**Settings → Background → Install…** moves your apps, the proxy and the CLI socket into a per-user LaunchAgent
-(no admin rights). They keep running when Dev Launcher quits or crashes, and start at login. **Uninstall…** moves
-everything back. Its log is `~/Library/Application Support/Dev Launcher/logs/supervisor.log`.
+**Settings → Command line → Install dl** creates `~/.local/bin/dl` (needs `node` on your PATH).
 
-## Security model
+```sh
+dl list                     # every app and its state
+dl start api                # waits until it's healthy; also: stop, restart, open
+dl start work               # a group
+dl stop all
+dl logs api -f              # follow logs
+dl port api 3005            # change the preferred port
+dl status api --json        # for scripts (exit code 2 when not running)
+dl supervisor               # which mode is active
+```
 
-- Everything listens on `127.0.0.1` only. The proxy rejects requests whose `Host` isn't a `localhost` name
-  (DNS-rebinding guard).
-- The control socket is a Unix socket readable only by your user.
-- Secrets live in the Keychain and are passed to `security` over stdin, never as command-line arguments. Logs and the
-  registry never contain them.
-- Dev Launcher never edits your projects. Changes to Claude config files are shown as a diff, backed up, and applied
-  only after you confirm.
+`--launch` opens Dev Launcher first if it isn't running.
+
+**Links:** `devlauncher://start/<app-or-group>`, plus `stop`, `restart`, `toggle`, `open` and `show[/<app>]`.
+
+## FAQ
+
+**Does it work with Next.js / Vite / Rails / Django / Go / …?**
+Yes. Anything you can start with a command in a folder. Frameworks that take a port flag get it through
+`{port}`; everything else gets `PORT`.
+
+**Will it change my projects?**
+No. It never edits project files. If a project listens on all network interfaces, Dev Launcher can't change
+that for you; fix it in the project (`listen(port, '127.0.0.1')`).
+
+**What happens to my apps when I quit?**
+Apps Dev Launcher started are stopped (you can turn that off in the menu). With the background supervisor
+installed, they keep running instead.
+
+**Does it phone home?**
+No. No telemetry, no update checks, no account. The only connections it makes are to your own apps on
+`127.0.0.1`.
 
 ## Uninstall
 
-1. If you installed the background supervisor: **Settings → Background → Uninstall…** (or, by hand:
-   `launchctl bootout gui/$(id -u)/com.devlauncher.supervisor && rm ~/Library/LaunchAgents/com.devlauncher.supervisor.plist`).
+1. If you installed the background supervisor: **Settings → Background → Uninstall…**
+   (by hand: `launchctl bootout gui/$(id -u)/com.devlauncher.supervisor && rm ~/Library/LaunchAgents/com.devlauncher.supervisor.plist`).
 2. Quit Dev Launcher and move it to the Trash.
-3. Optional: `rm -rf ~/Library/Application\ Support/Dev\ Launcher ~/.local/bin/dl`, and delete the
+3. Optional clean-up: `rm -rf ~/Library/Application\ Support/Dev\ Launcher ~/.local/bin/dl`, and delete the
    `dev-launcher.*` items in Keychain Access.
 
 ## Build from source
 
 ```sh
-git clone https://github.com/<you>/devlauncher.git && cd devlauncher
+git clone https://github.com/mounirboulwafa/dev-launcher.git
+cd dev-launcher
 npm install
 npm run dev          # run with hot reload
-npm test             # unit + integration tests (spawn real tiny servers on 127.0.0.1)
+npm test             # unit + integration tests (spawn tiny servers on 127.0.0.1)
 npm run typecheck
-npm run dist         # → dist/Dev-Launcher-<version>-arm64.dmg and -mac.zip (ad-hoc signed)
-npm run dist:dir     # just the .app, faster
+npm run dist         # → dist/Dev-Launcher-<version>-arm64.dmg and -mac.zip
 ```
 
-`DL_KEYCHAIN_TEST=1 npm test` also round-trips a throwaway item in your real Keychain.
-In development you can seed your own projects by creating `seed/apps.seed.json` (git-ignored; same format as
-`apps.example.json`).
+`DL_KEYCHAIN_TEST=1 npm test` also round-trips a throwaway item in your real Keychain. In development you can
+pre-load your own projects with `seed/apps.seed.json` (git-ignored; same format as `apps.example.json`).
 
-Project layout:
-
-| Path | What |
+| Path | What's there |
 |---|---|
-| `src/core/` | Everything that manages apps: processes, ports, registry, logs, proxy, MCP, secrets, control socket. No Electron imports, so the same code runs in the app and in the supervisor. |
+| `src/core/` | The app manager: processes, ports, registry, logs, proxy, MCP, secrets, control socket. No Electron imports, so the same code runs in the app and in the supervisor. |
 | `src/main/` | Electron host: window, menu-bar menu, dialogs, supervisor install. |
 | `src/renderer/` | React UI. |
-| `src/supervisor/` | LaunchAgent entry point (bundled to `out/supervisor/index.js`). |
+| `src/supervisor/` | LaunchAgent entry point. |
 | `src/cli/` | The `dl` command. |
-| `scripts/` | Icon artwork (`icons.svg.cjs`) and renderer (`npm run icons`). |
+| `scripts/` | Icon artwork as SVG and its renderer (`npm run icons`). |
 | `tests/` | Vitest suites. |
 
-Development aids (inactive in packaged builds): `DL_USER_DATA=<dir>` runs a second copy on its own data folder;
-`DL_SCREENSHOT=<png> DL_DEV_COMMANDS='[…]'` runs scripted steps and captures the window.
+**Releasing:** `npm version patch && git push --follow-tags`. The
+[Release workflow](.github/workflows/release.yml) builds the DMG on an Apple Silicon runner and publishes a
+GitHub Release with it.
 
 ## Known limitations
 
-- Apple Silicon only, and not notarized: the first launch needs **Open Anyway** (see Install). macOS may also refuse
-  **Launch at login** for an app without a Developer ID; Dev Launcher tells you, and you can add it in
+- Apple Silicon only, and not notarized yet, so the first launch needs **Open Anyway**. macOS may also refuse
+  **Launch at login** for a non-notarized app; Dev Launcher tells you, and you can add it under
   System Settings → General → Login Items.
 - The `dl` CLI needs `node` on your PATH.
-- Dev Launcher passes the port and points the proxy at `127.0.0.1`, but it can't change which interface an app itself
-  binds to. If a project listens on all interfaces, fix that in the project.
-- Port-80 mode resets after a reboot (toggle it again).
-- If you move the app after installing the background supervisor, reinstall the supervisor (Settings shows a warning).
+- Port-80 mode resets after a reboot.
+- If you move the app after installing the background supervisor, reinstall the supervisor (Settings warns you).
 - No auto-update yet.
-- The app icon is a flat image, without the layered Liquid Glass effects of icons made in Icon Composer.
+
+## Roadmap
+
+- Signed and notarized builds (no Gatekeeper prompt), then auto-update
+- Homebrew: `brew install --cask dev-launcher`
+- Universal build for Intel Macs
+
+## Contributing
+
+Issues and pull requests are welcome. Please run `npm run typecheck && npm test` before opening a PR, and keep
+`src/core/` free of Electron imports.
