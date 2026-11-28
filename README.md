@@ -170,7 +170,7 @@ pre-load your own projects with `seed/apps.seed.json` (git-ignored; same format 
 | `tests/` | Vitest suites. |
 
 **Releasing:** `npm version patch && git push --follow-tags`. The
-[Release workflow](.github/workflows/release.yml) builds the DMG on an Apple Silicon runner and publishes a
+[Release workflow](.github/workflows/release.yml) builds the DMG on a GitHub-hosted Apple Silicon runner and publishes a
 GitHub Release with it.
 
 ## Known limitations
