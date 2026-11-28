@@ -1,0 +1,49 @@
+{
+  "name": "devlauncher",
+  "productName": "Dev Launcher",
+  "version": "0.1.0",
+  "private": true,
+  "description": "macOS menu-bar control center for local web apps and MCP servers",
+  "author": "Dev Launcher contributors",
+  "keywords": [
+    "macos",
+    "menubar",
+    "localhost",
+    "dev-server",
+    "mcp",
+    "electron",
+    "launcher"
+  ],
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "npm run build:cli && npm run build:supervisor && electron-vite dev",
+    "build": "electron-vite build && npm run build:cli && npm run build:supervisor",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "build:cli": "esbuild src/cli/dl.ts --bundle --platform=node --target=node20 --format=cjs --outfile=out/cli/dl.js && chmod +x out/cli/dl.js",
+    "build:supervisor": "esbuild src/supervisor/index.ts --bundle --platform=node --target=node20 --format=cjs --define:__DL_VERSION__='\"'$npm_package_version'\"' --outfile=out/supervisor/index.js",
+    "icons": "electron scripts/render-icons.cjs",
+    "dist": "npm run icons && npm run build && electron-builder --mac --arm64 --publish never",
+    "dist:dir": "npm run build && electron-builder --mac --arm64 --dir --publish never"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  }
+}

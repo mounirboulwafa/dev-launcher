@@ -1,0 +1,9 @@
+node_modules
+out
+dist
+.npm-cache
+*.log
+.DS_Store
+
+# Personal: your own projects seeded into the dev build (paths on your machine). See apps.example.json.
+seed/

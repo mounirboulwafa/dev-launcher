@@ -1,0 +1,36 @@
+{
+  "apps": [
+    {
+      "id": "my-next-app",
+      "name": "My Next App",
+      "cwd": "/Users/you/code/my-next-app",
+      "command": "npm run dev -- -p {port}",
+      "env": {},
+      "envFile": null,
+      "secretKeys": [],
+      "port": 3000,
+      "portPolicy": "fixed-with-fallback",
+      "healthUrl": "http://127.0.0.1:{port}",
+      "healthTimeoutSec": 60,
+      "url": "http://localhost:{port}",
+      "hostname": "my-next-app.localhost",
+      "autoStart": false,
+      "autoRestart": { "enabled": true, "maxRetries": 4, "backoff": [1000, 2000, 5000, 15000] },
+      "idleShutdownMinutes": null,
+      "mcp": null
+    },
+    {
+      "id": "my-mcp-tool",
+      "name": "My MCP Tool",
+      "cwd": "/Users/you/code/my-mcp-tool",
+      "command": "npm start",
+      "env": { "LOG_LEVEL": "info" },
+      "secretKeys": ["SOME_API_KEY"],
+      "port": 4100,
+      "portPolicy": "fixed",
+      "autoStart": false,
+      "mcp": { "name": "my-mcp-tool", "transport": "http", "url": "http://127.0.0.1:{port}/mcp" }
+    }
+  ],
+  "groups": [{ "id": "work", "name": "Work mode", "appIds": ["my-next-app", "my-mcp-tool"], "waitForHealthy": true }]
+}

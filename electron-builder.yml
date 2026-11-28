@@ -1,0 +1,74 @@
+# Packaging: npm run dist  →  dist/Dev Launcher-<version>-arm64.dmg (+ .zip)
+appId: com.devlauncher.app
+productName: Dev Launcher
+copyright: Copyright © 2026 Dev Launcher contributors
+directories:
+  output: dist
+  buildResources: resources
+
+# Only the bundled app goes into app.asar; the CLI and the supervisor live outside it (see extraResources).
+files:
+  - out/main/**
+  - out/preload/**
+  - out/renderer/**
+  - package.json
+  - '!**/*.map'
+
+# Next to app.asar in Contents/Resources (process.resourcesPath):
+#  - cli/dl.js            symlinked to ~/.local/bin/dl by Settings → Command line
+#  - supervisor/index.js  run by the LaunchAgent with this app's own binary (ELECTRON_RUN_AS_NODE)
+#  - tray/dot images and the app icon PNG used at runtime
+extraResources:
+  - from: out/cli
+    to: cli
+  - from: out/supervisor
+    to: supervisor
+  - from: apps.example.json
+    to: apps.example.json
+  - from: resources
+    to: .
+    filter:
+      - '*.png'
+
+asar: true
+compression: normal
+
+mac:
+  target:
+    - target: dmg
+      arch: arm64
+    - target: zip
+      arch: arm64
+  icon: resources/icon.icns
+  category: public.app-category.developer-tools
+  # No Developer ID: ad-hoc signature ("-") so Apple Silicon will run it; Gatekeeper still asks on first open.
+  identity: '-'
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  notarize: false
+  minimumSystemVersion: '13.0'
+  artifactName: Dev-Launcher-${version}-${arch}-mac.${ext}
+  extendInfo:
+    NSHumanReadableCopyright: Dev Launcher is open source. It manages local dev servers on 127.0.0.1 only.
+
+protocols:
+  - name: Dev Launcher
+    schemes:
+      - devlauncher
+
+dmg:
+  title: Dev Launcher ${version}
+  artifactName: Dev-Launcher-${version}-${arch}.${ext}
+  contents:
+    - x: 140
+      y: 190
+    - x: 400
+      y: 190
+      type: link
+      path: /Applications
+  window:
+    width: 540
+    height: 380
+
+# Electron fuses are left at their defaults on purpose: RunAsNode must stay enabled because the
+# background supervisor runs the bundled core with this app's binary as Node.
