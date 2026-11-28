@@ -23,7 +23,11 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshot.png" width="860" alt="Dev Launcher showing four local apps, three running, with live logs for the API server">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/screenshot-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="docs/screenshot-light.png">
+    <img src="docs/screenshot-dark.png" width="900" alt="The Dev Launcher window: four local apps, three running, with live logs for the API server">
+  </picture>
 </p>
 
 ---
@@ -36,6 +40,22 @@ away from where your servers really are.
 
 Dev Launcher puts all of it in one place, in your menu bar. It never touches your projects' code, it never
 listens on anything but `127.0.0.1`, and there's no account and no telemetry.
+
+## Lives in your menu bar
+
+<img src="docs/menu.png" width="320" align="right" alt="The Dev Launcher menu-bar menu: each app with its status, port, CPU and memory, groups, and quick actions">
+
+Everything you need day to day is one click away, without opening a window:
+
+- Every app with a status light, its port, CPU and memory
+- Click an app to start or stop it; **App Actions** for restart, open in browser, copy URL
+- Groups, **Start All** and **Stop All**
+- The icon's light fills in while anything is running, with a count next to it
+- **⌃⌥Space** opens this menu from anywhere
+
+The window is there when you want more: logs, settings, MCP tools and adding apps.
+
+<br clear="right">
 
 ## Features
 

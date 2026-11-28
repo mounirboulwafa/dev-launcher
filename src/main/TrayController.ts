@@ -90,6 +90,15 @@ export class TrayController {
     this.tray.popUpContextMenu();
   }
 
+  /** Development automation: where the menu-bar item is, and closing a menu opened by popUp(). */
+  bounds(): Electron.Rectangle {
+    return this.tray.getBounds();
+  }
+
+  closeMenu(): void {
+    this.tray.closeContextMenu();
+  }
+
   private run(cmd: Command): void {
     void this.h.dispatch(cmd);
   }

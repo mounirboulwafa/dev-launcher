@@ -111,7 +111,9 @@ function createWindow(): BrowserWindow {
 /**
  * Dev aids (never in a packaged build): renderer errors go to the terminal;
  * DL_SCREENSHOT=<png> runs DL_DEV_COMMANDS then captures the window. Steps:
- * a Command, {"wait":ms}, {"js":"code"}, {"shot":"file.png"}, {"url":"devlauncher://..."} or {"theme":"light"|"dark"|"system"}.
+ * a Command, {"wait":ms}, {"js":"code"}, {"shot":"file.png"}, {"url":"devlauncher://..."}, {"theme":"light"|"dark"|"system"},
+ * {"wshot":"file.png"} (the window as macOS draws it: title bar, traffic lights, shadow; needs Screen Recording
+ * permission) or {"menu":ms} (opens the menu-bar menu for ms and logs the menu-bar item's bounds).
  */
 function installDevHooks(w: BrowserWindow): void {
   w.webContents.on('console-message', (e) => {
@@ -120,7 +122,15 @@ function installDevHooks(w: BrowserWindow): void {
   const shot = process.env.DL_SCREENSHOT;
   if (!shot) return;
   w.webContents.once('did-finish-load', async () => {
-    type Step = Command | { wait: number } | { js: string } | { shot: string } | { url: string } | { theme: 'light' | 'dark' | 'system' };
+    type Step =
+      | Command
+      | { wait: number }
+      | { js: string }
+      | { shot: string }
+      | { url: string }
+      | { theme: 'light' | 'dark' | 'system' }
+      | { wshot: string }
+      | { menu: number };
     const steps = JSON.parse(process.env.DL_DEV_COMMANDS || '[]') as Step[];
     const capture = async (file: string) => {
       fs.writeFileSync(file, (await w.webContents.capturePage()).toPNG());
@@ -132,6 +142,16 @@ function installDevHooks(w: BrowserWindow): void {
       else if ('js' in step) console.log('[dev] js ->', JSON.stringify(await w.webContents.executeJavaScript(step.js).catch((e) => String(e))));
       else if ('shot' in step) await capture(step.shot);
       else if ('theme' in step) nativeTheme.themeSource = step.theme;
+      else if ('wshot' in step) {
+        const id = w.getMediaSourceId().split(':')[1];
+        await new Promise((r) => execFile('/usr/sbin/screencapture', ['-x', `-l${id}`, step.wshot], r));
+        console.log(`[dev] window capture written to ${step.wshot}`);
+      } else if ('menu' in step) {
+        console.log(`[dev] menu bounds ${JSON.stringify(tray?.bounds())}`);
+        setTimeout(() => tray?.closeMenu(), step.menu);
+        tray?.popUp();
+        await new Promise((r) => setTimeout(r, 300));
+      }
       else if ('url' in step) await handleUrl(step.url).then(() => console.log(`[dev] url ${step.url} handled`));
       else console.log(`[dev] ${step.type} ->`, JSON.stringify(await dispatch(step)).slice(0, 2000));
     }
