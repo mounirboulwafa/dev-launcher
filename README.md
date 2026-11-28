@@ -19,6 +19,7 @@
   <img alt="macOS 13+" src="https://img.shields.io/badge/macOS-13%2B-black?logo=apple">
   <a href="https://github.com/mounirboulwafa/dev-launcher/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/mounirboulwafa/dev-launcher/actions/workflows/ci.yml/badge.svg"></a>
   <img alt="Local only" src="https://img.shields.io/badge/network-127.0.0.1%20only-30D158">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-blue"></a>
 </p>
 
 <p align="center">
@@ -192,3 +193,7 @@ GitHub Release with it.
 
 Issues and pull requests are welcome. Please run `npm run typecheck && npm test` before opening a PR, and keep
 `src/core/` free of Electron imports.
+
+## License
+
+[MIT](LICENSE) © 2026 Mounir Boulwafa

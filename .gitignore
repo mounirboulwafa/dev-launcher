@@ -7,3 +7,7 @@ dist
 
 # Personal: your own projects seeded into the dev build (paths on your machine). See apps.example.json.
 seed/
+
+# Private working notes (kept locally, not published)
+status.md
+dev-launcher-master-brief.md

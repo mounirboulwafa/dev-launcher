@@ -1,7 +1,7 @@
 # Packaging: npm run dist  →  dist/Dev Launcher-<version>-arm64.dmg (+ .zip)
 appId: com.devlauncher.app
 productName: Dev Launcher
-copyright: Copyright © 2026 Dev Launcher contributors
+copyright: Copyright © 2026 Mounir Boulwafa (MIT License)
 directories:
   output: dist
   buildResources: resources

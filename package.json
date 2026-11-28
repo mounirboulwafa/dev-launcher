@@ -5,6 +5,7 @@
   "private": true,
   "description": "macOS menu-bar control center for local web apps and MCP servers",
   "author": "Dev Launcher contributors",
+  "license": "MIT",
   "keywords": [
     "macos",
     "menubar",
@@ -14,6 +15,12 @@
     "electron",
     "launcher"
   ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mounirboulwafa/dev-launcher.git"
+  },
+  "homepage": "https://github.com/mounirboulwafa/dev-launcher",
+  "bugs": "https://github.com/mounirboulwafa/dev-launcher/issues",
   "main": "out/main/index.js",
   "scripts": {
     "dev": "npm run build:cli && npm run build:supervisor && electron-vite dev",
@@ -45,11 +52,5 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2"
-  },
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/mounirboulwafa/dev-launcher.git"
-  },
-  "homepage": "https://github.com/mounirboulwafa/dev-launcher",
-  "bugs": "https://github.com/mounirboulwafa/dev-launcher/issues"
+  }
 }
